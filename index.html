@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Khansaa School</title>
+  <style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box
+}
+:root {
+    --bg:#1b1410;
+    --card:#2a1f18;
+    --card2:#34261d;
+    --text:#f8ead8;
+    --muted:#d9b99b;
+    --gold:#d4a373;
+    --gold2:#f0c28f;
+    --brown:#8b5e34;
+    --dark:#120d0a;
+    --border:rgba(212,163,115,.22);
+    --shadow:0 22px 55px rgba(0,0,0,.34);
+    --fs:100%;
+}
+html {
+    scroll-behavior:smooth;
+    font-size:var(--fs)
+}
+body {
+    font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+    background:
+    radial-gradient(circle at 8% 8%,rgba(212,163,115,.14),transparent 28%),
+    radial-gradient(circle at 90% 35%,rgba(139,94,52,.22),transparent 32%),
+    var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+body.bright {
+    filter:brightness(1.16)
+}
+body.contrast {
+    filter:contrast(1.25)
+}
+a {
+    text-decoration:none;
+    color:inherit
+}
+.tools {
+    position:fixed;
+    right:18px;
+    top:145px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    z-index:2000
+}
+.tools button {
+    width:45px;
+    height:45px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(42,31,24,.92);
+    color:var(--gold2);
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    font-weight:900
+}
+.tools button:hover {
+    background:var(--gold);
+    color:var(--dark)
+}
+.navbar {
+    min-height:104px;
+    background:linear-gradient(135deg,#2b1d16,#5a3e2b 58%,#8b5e34);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 38px;
+    box-shadow:0 10px 35px rgba(18,13,10,.52);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid var(--border)
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:26px
+}
+.logo-box {
+    width:94px;
+    height:94px;
+    border-radius:50%;
+    background:#fff;
+    padding:6px;
+    border:3px solid var(--gold2);
+    box-shadow:0 12px 30px rgba(0,0,0,.25)
+}
+.logo {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover
+}
+.brand h2 {
+    font-size:24px;
+    font-weight:900
+}
+.brand span {
+    color:#f0d4b7;
+    font-size:13px
+}
+.nav-links {
+    display:flex;
+    gap:8px;
+    list-style:none;
+    flex-wrap:wrap
+}
+.nav-links a {
+    display:block;
+    padding:10px 14px;
+    border-radius:999px;
+    color:rgba(255,255,255,.88);
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s
+}
+.nav-links a:hover,.nav-links a.active {
+    background:rgba(255,255,255,.16);
+    color:#fff
+}
+.nav-links .register-link {
+    background:var(--gold);
+    color:var(--dark)
+}
+.page {
+    display:none;
+    animation:fade .35s ease
+}
+.page.active {
+    display:block
+}
+@keyframes fade {
+    from {
+        opacity:.4;
+        transform:translateY(10px)
+    }
+    to {
+        opacity:1;
+        transform:translateY(0)
+    }
+}
+.container {
+    width:min(1150px,90%);
+    margin:0 auto
+}
+.hero {
+    text-align:center;
+    padding:58px 0 34px
+}
+.badge {
+    display:inline-block;
+    padding:8px 18px;
+    background:rgba(212,163,115,.15);
+    border:1px solid var(--border);
+    border-radius:999px;
+    color:var(--gold2);
+    font-weight:900;
+    font-size:13px;
+    margin-bottom:15px
+}
+.hero h1 {
+    font-size:clamp(34px,5vw,58px);
+    line-height:1.1;
+    margin-bottom:14px;
+    font-weight:900
+}
+.hero h1 span {
+    color:var(--gold)
+}
+.hero p {
+    color:var(--muted);
+    font-size:18px;
+    line-height:1.8;
+    max-width:760px;
+    margin:0 auto 24px
+}
+.actions {
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:30px
+}
+.main-btn,.outline-btn {
+    border:none;
+    border-radius:15px;
+    padding:14px 25px;
+    font-weight:900;
+    cursor:pointer;
+    font-size:15px;
+    transition:.25s
+}
+.main-btn {
+    background:linear-gradient(135deg,var(--brown),var(--gold));
+    color:var(--dark);
+    box-shadow:0 13px 28px rgba(212,163,115,.22)
+}
+.outline-btn {
+    background:rgba(42,31,24,.86);
+    color:var(--gold2);
+    border:1px solid var(--border)
+}
+.main-btn:hover,.outline-btn:hover {
+    transform:translateY(-3px)
+}
+.slider {
+    height:430px;
+    border-radius:30px;
+    overflow:hidden;
+    border:8px solid rgba(42,31,24,.9);
+    box-shadow:var(--shadow);
+    position:relative;
+    background:#3a2a22
+}
+.slide {
+    display:none;
+    height:100%;
+    position:relative
+}
+.slide.active {
+    display:block
+}
+.slide img {
+    width:100%;
+    height:100%;
+    object-fit:cover
+}
+.slide:after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.22),rgba(0,0,0,.05))
+}
+.caption {
+    position:absolute;
+    bottom:48px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    text-align:center;
+    width:85%;
+    text-shadow:0 2px 12px rgba(0,0,0,.7)
+}
+.caption h2 {
+    font-size:35px
+}
+.caption p {
+    color:#fff;
+    margin:6px 0 0
+}
+.arrow {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,.18);
+    color:#fff;
+    font-size:30px;
+    cursor:pointer
+}
+.arrow:hover {
+    background:var(--gold);
+    color:var(--dark)
+}
+.prev {
+    left:20px
+}
+.next {
+    right:20px
+}
+.dots {
+    position:absolute;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:8px;
+    z-index:3
+}
+.dots span {
+    width:34px;
+    height:5px;
+    background:rgba(255,255,255,.55);
+    border-radius:999px;
+    cursor:pointer
+}
+.dots span.active {
+    width:48px;
+    background:var(--gold)
+}
+.about-wrap {
+    padding:55px 0
+}
+.about-panel {
+    background:linear-gradient(135deg,rgba(42,31,24,.98),rgba(27,20,16,.98));
+    border:1px solid var(--border);
+    border-radius:34px;
+    box-shadow:var(--shadow);
+    padding:55px 35px;
+    position:relative;
+    overflow:hidden
+}
+.about-panel:before {
+    content:"";
+    position:absolute;
+    width:270px;
+    height:270px;
+    border-radius:50%;
+    background:rgba(212,163,115,.12);
+    right:-90px;
+    top:-90px
+}
+.section-title {
+    text-align:center;
+    position:relative;
+    z-index:2;
+    margin-bottom:40px
+}
+.section-title h1 {
+    font-size:42px;
+    margin-bottom:10px
+}
+.section-title span {
+    color:var(--gold)
+}
+.section-title p {
+    color:var(--muted);
+    line-height:1.8;
+    max-width:740px;
+    margin:auto
+}
+.about-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    position:relative;
+    z-index:2
+}
+.about-card {
+    background:rgba(255,255,255,.065);
+    border:1px solid rgba(212,163,115,.24);
+    border-radius:24px;
+    padding:30px;
+    transition:.3s;
+    backdrop-filter:blur(10px);
+    position:relative;
+    overflow:hidden
+}
+.about-card:after {
+    content:"";
+    position:absolute;
+    inset:auto -40px -60px auto;
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    background:rgba(212,163,115,.08)
+}
+.about-card:hover {
+    transform:translateY(-8px);
+    background:rgba(255,255,255,.095);
+    box-shadow:0 18px 40px rgba(0,0,0,.25)
+}
+.about-icon {
+    width:60px;
+    height:60px;
+    border-radius:18px;
+    background:linear-gradient(135deg,var(--brown),var(--gold));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    margin-bottom:18px;
+    box-shadow:0 12px 25px rgba(0,0,0,.24)
+}
+.about-card h3 {
+    font-size:25px;
+    margin-bottom:12px;
+    color:#fff2e2
+}
+.about-card p,.about-card li {
+    color:var(--muted);
+    line-height:1.85;
+    font-size:15px
+}
+.about-card ul {
+    padding-left:20px
+}
+.about-card li::marker {
+    color:var(--gold)
+}
+.simple-section {
+    padding:55px 0
+}
+.box {
+    background:rgba(42,31,24,.92);
+    border:1px solid var(--border);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:38px
+}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+    margin-top:28px
+}
+.card {
+    background:linear-gradient(180deg,rgba(212,163,115,.1),transparent);
+    border:1px solid rgba(212,163,115,.17);
+    border-radius:20px;
+    padding:28px
+}
+.card .icon {
+    font-size:34px;
+    margin-bottom:12px
+}
+.card h3 {
+    color:#fff3e5;
+    margin-bottom:8px
+}
+.card p {
+    color:var(--muted);
+    line-height:1.7
+}
+.form-layout {
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:26px;
+    padding:55px 0
+}
+.form-info,.form-card {
+    background:rgba(42,31,24,.92);
+    border:1px solid var(--border);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:38px
+}
+.form-info {
+    background:linear-gradient(135deg,rgba(90,62,43,.93),rgba(42,31,24,.97))
+}
+.form-info h2,.form-card h2 {
+    font-size:34px;
+    margin-bottom:12px
+}
+.form-info p,.form-card p {
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:22px
+}
+.info-list {
+    list-style:none;
+    display:grid;
+    gap:13px
+}
+.info-list li {
+    padding:13px 14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(212,163,115,.14);
+    border-radius:14px
+}
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px
+}
+.group {
+    text-align:left;
+    margin-bottom:16px
+}
+.group.full {
+    grid-column:1/-1
+}
+.group label {
+    display:block;
+    margin-bottom:8px;
+    color:var(--gold2);
+    font-weight:900
+}
+input,select,textarea {
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid rgba(212,163,115,.25);
+    background:rgba(18,13,10,.75);
+    color:#fff;
+    outline:none;
+    font-family:inherit
+}
+textarea {
+    min-height:95px;
+    resize:vertical
+}
+input:focus,select:focus,textarea:focus {
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(212,163,115,.11)
+}
+.submit {
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,var(--brown),var(--gold));
+    color:var(--dark);
+    font-weight:900;
+    font-size:16px;
+    cursor:pointer
+}
+.success {
+    display:none;
+    margin-top:14px;
+    padding:13px;
+    border-radius:14px;
+    background:rgba(87,171,90,.15);
+    border:1px solid rgba(87,171,90,.35);
+    color:#bdf5c0;
+    text-align:center;
+    font-weight:900
+}
+footer {
+    text-align:center;
+    background:linear-gradient(135deg,#120d0a,#5a3e2b);
+    border-top:1px solid var(--border);
+    padding:28px;
+    margin-top:45px;
+    color:#e7c8aa
+}
+/* ===== HOME FEATURES / STATS ===== */
+.feature-stats-section {
+    width:100%;
+    margin:55px auto 20px;
+    padding:10px 0 30px;
+}
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    margin-bottom:22px;
+}
+.feature-box {
+    background:linear-gradient(135deg, rgba(42,31,24,0.96), rgba(52,38,29,0.96));
+    border:1px solid rgba(212,163,115,0.18);
+    border-radius:22px;
+    padding:34px 25px;
+    text-align:center;
+    box-shadow:0 14px 35px rgba(0,0,0,0.18);
+    transition:0.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+.feature-box::before {
+    content:"";
+    position:absolute;
+    width:140px;
+    height:140px;
+    background:rgba(212,163,115,0.08);
+    border-radius:50%;
+    top:-60px;
+    right:-50px;
+}
+.feature-box:hover {
+    transform:translateY(-8px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.28);
+}
+.feature-icon {
+    font-size:34px;
+    margin-bottom:14px;
+    position:relative;
+    z-index:2;
+}
+.feature-box h3 {
+    font-size:22px;
+    color:var(--gold2);
+    margin-bottom:10px;
+    font-weight:900;
+    position:relative;
+    z-index:2;
+}
+.feature-box p {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.7;
+    position:relative;
+    z-index:2;
+}
+.stat-box {
+    background:rgba(42,31,24,0.92);
+    border:1px solid rgba(212,163,115,0.16);
+    border-radius:22px;
+    padding:38px 20px;
+    text-align:center;
+    box-shadow:0 14px 35px rgba(0,0,0,0.16);
+    transition:0.3s ease;
+    min-height:172px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.stat-box:hover {
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.24);
+}
+.stat-box h2 {
+    font-size:52px;
+    color:var(--gold);
+    font-weight:900;
+    margin-bottom:10px;
+    line-height:1;
+}
+.stat-box p {
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+}
+.special-box {
+    position:relative;
+    min-height:190px;
+}
+.special-circle {
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--brown),var(--gold));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:var(--dark);
+    box-shadow:0 14px 28px rgba(212,163,115,0.22);
+    margin-bottom:16px;
+}
+@media(max-width:900px) {
+    .feature-grid {
+        grid-template-columns:1fr
+    }
+    .stat-box h2 {
+        font-size:42px
+    }
+    .navbar {
+        flex-direction:column;
+        padding:18px;
+        gap:14px
+    }
+    .nav-links {
+        justify-content:center
+    }
+    .about-grid,.form-layout,.form-grid {
+        grid-template-columns:1fr
+    }
+    .slider {
+        height:300px;
+        border-radius:20px;
+        border-width:5px
+    }
+    .caption h2 {
+        font-size:24px
+    }
+    .tools {
+        top:auto;
+        right:12px;
+        bottom:14px;
+        flex-direction:row
+    }
+    .section-title h1 {
+        font-size:32px
+    }
+    .logo-box {
+        width:78px;
+        height:78px
+    }
+}
+/* ===== EXTRA PROFESSIONAL TOUCHES ===== */
+.reveal {
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .65s ease, transform .65s ease;
+}
+.reveal.show {
+    opacity:1;
+    transform:translateY(0);
+}
+.back-to-top {
+    position:fixed;
+    left:18px;
+    bottom:18px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:linear-gradient(135deg,var(--brown),var(--gold));
+    color:var(--dark);
+    font-size:22px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    display:none;
+    z-index:2500;
+    transition:.25s;
+}
+.back-to-top.show {
+    display:block;
+}
+.back-to-top:hover {
+    transform:translateY(-5px);
+}
+.professional-footer {
+    background:linear-gradient(135deg,#120d0a,#2b1d16 55%,#5a3e2b);
+    border-top:1px solid var(--border);
+    margin-top:55px;
+    padding:38px 20px;
+    color:#e7c8aa;
+}
+.footer-inner {
+    width:min(1150px,90%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:28px;
+    text-align:left;
+}
+.footer-inner h3,
+.footer-inner h4 {
+    color:#fff3e5;
+    margin-bottom:12px;
+}
+.footer-inner p,
+.footer-inner a {
+    color:#d9b99b;
+    line-height:1.8;
+    font-size:14px;
+    display:block;
+}
+.footer-bottom {
+    text-align:center;
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px solid rgba(212,163,115,.16);
+    font-size:13px;
+    color:#c7a88a;
+}
+.success {
+    animation:successPop .35s ease;
+}
+@keyframes successPop {
+    from {
+        transform:scale(.97);
+        opacity:.5
+    }
+    to {
+        transform:scale(1);
+        opacity:1
+    }
+}
+@media(max-width:900px) {
+    .footer-inner {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="tools">
+  <button onclick="fontUp()">A+</button>
+  <button onclick="fontDown()">A-</button>
+  <button onclick="brightness()">☀️</button>
+  <button onclick="contrast()">◐</button>
+</div>
+
+<nav class="navbar">
+  <div class="brand">
+    <div class="logo-box">
+<img src="logo.png" class="logo" alt="School Logo">
+</div>
+    <div>
+<h2>Al Khansaa School</h2>
+<span>Learning • Values • Future</span>
+</div>
+  </div>
+  <ul class="nav-links">
+    <li>
+<a class="active" onclick="showPage('home',this)">Home</a>
+</li>
+    <li>
+<a onclick="showPage('about',this)">About</a>
+</li>
+    <li>
+<a onclick="showPage('programs',this)">Programs</a>
+</li>
+    <li>
+<a onclick="showPage('contact',this)">Contact</a>
+</li>
+    <li>
+<a onclick="showPage('login',this)">Login</a>
+</li>
+    <li>
+<a class="register-link" onclick="showPage('register',this)">Register</a>
+</li>
+  </ul>
+</nav>
+
+<main class="container">
+  <section class="page active" id="home">
+    <div class="hero">
+      <span class="badge">✨ Welcome to our official website</span>
+      <h1>Welcome to <span>AL Khansaa School</span>
+</h1>
+      <p>Empowering students for a brighter future through learning, creativity, and strong values.</p>
+      <div class="actions">
+        <button class="main-btn" onclick="showPageById('about')">Explore School</button>
+        <button class="outline-btn" onclick="showPageById('register')">Student Registration</button>
+      </div>
+    </div>
+
+    <div class="slider">
+      <div class="slide active">
+<img src="1.png">
+<div class="caption">
+<h2>Strong Community</h2>
+<p>Building confident and responsible students</p>
+</div>
+</div>
+      <div class="slide">
+<img src="3.png">
+<div class="caption">
+<h2>Modern Learning</h2>
+<p>Creative education for future success</p>
+</div>
+</div>
+      <div class="slide">
+<img src="6.png">
+<div class="caption">
+<h2>Student Activities</h2>
+<p>Learning through teamwork and practice</p>
+</div>
+</div>
+      <button class="arrow prev" onclick="changeSlide(-1)">❮</button>
+      <button class="arrow next" onclick="changeSlide(1)">❯</button>
+      <div class="dots">
+<span class="active" onclick="goSlide(0)">
+</span>
+<span onclick="goSlide(1)">
+</span>
+<span onclick="goSlide(2)">
+</span>
+</div>
+    </div>
+
+    <!-- Home Feature / Stats Boxes -->
+    <section class="feature-stats-section">
+      <div class="feature-grid top-grid">
+        <div class="feature-box reveal">
+          <div class="feature-icon"></div>
+          <h3>Students</h3>
+          <p>Motivated students with a positive mindset</p>
+        </div>
+
+        <div class="feature-box reveal">
+          <div class="feature-icon"></div>
+          <h3>Learning</h3>
+          <p>Modern education system</p>
+        </div>
+
+        <div class="feature-box reveal">
+          <div class="feature-icon"></div>
+          <h3>Community</h3>
+          <p>Strong school environment</p>
+        </div>
+      </div>
+
+      <div class="feature-grid bottom-grid">
+        <div class="stat-box reveal">
+          <h2 class="counter" data-target="1000">0+</h2>
+          <p>Enrolled Students</p>
+        </div>
+
+        <div class="stat-box reveal">
+          <h2 class="counter" data-target="100">0+</h2>
+          <p>Qualified Teachers</p>
+        </div>
+
+        <div class="stat-box special-box">
+          <div class="special-circle"></div>
+          <p>Years of Educational Excellence</p>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <section class="page" id="about">
+    <div class="about-wrap">
+      <div class="about-panel">
+        <div class="section-title">
+          <span class="badge">About Us</span>
+          <h1>About <span>Al Khansaa School</span>
+</h1>
+          <p>We provide a supportive, modern, and inspiring environment that helps students grow academically, socially, and creatively.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal">
+<div class="about-icon"></div>
+<h3>Our Vision</h3>
+<p>To empower students with knowledge, skills, and confidence to succeed in a changing world.</p>
+</div>
+          <div class="about-card reveal">
+<div class="about-icon"></div>
+<h3>Our Mission</h3>
+<p>To deliver high-quality education through innovative teaching, safe learning, and strong cooperation with parents.</p>
+</div>
+          <div class="about-card reveal">
+<div class="about-icon"></div>
+<h3>Our Values</h3>
+<ul>
+<li>Respect and responsibility</li>
+<li>Integrity and honesty</li>
+<li>Excellence in learning</li>
+<li>Teamwork and collaboration</li>
+</ul>
+</div>
+          <div class="about-card reveal">
+<div class="about-icon"></div>
+<h3>Our Goals</h3>
+<ul>
+<li>Improve academic achievement</li>
+<li>Support creativity and problem solving</li>
+<li>Promote digital learning</li>
+<li>Prepare students for the future</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="programs">
+    <div class="simple-section">
+      <div class="box">
+        <div class="section-title">
+<h1>School <span>Programs</span>
+</h1>
+<p>Academic excellence, IT skills, creative activities, and strong character development.</p>
+</div>
+        <div class="cards">
+          <div class="card reveal">
+<div class="icon"></div>
+<h3>Quality Education</h3>
+<p>Modern teaching methods that support every student.</p>
+</div>
+          <div class="card reveal">
+<div class="icon"></div>
+<h3>Technology Skills</h3>
+<p>Digital learning and practical IT activities.</p>
+</div>
+          <div class="card reveal">
+<div class="icon"></div>
+<h3>Creative Activities</h3>
+<p>Building confidence, teamwork, and creativity.</p>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="contact">
+    <div class="form-layout">
+      <div class="form-info reveal">
+<h2>Contact Us</h2>
+<p>Send a message to the school administration.</p>
+<ul class="info-list">
+<li> Amman, Jordan</li>
+<li> info@alkhansaa.edu</li>
+<li> +962 ...</li>
+</ul>
+</div>
+      <div class="form-card reveal">
+<h2>Message Form</h2>
+<p>Write your message below.</p>
+<form onsubmit="done(event,'contactSuccess')">
+<div class="group">
+<label>Name</label>
+<input required>
+</div>
+<div class="group">
+<label>Email</label>
+<input type="email" required>
+</div>
+<div class="group">
+<label>Message</label>
+<textarea required>
+</textarea>
+</div>
+<button class="submit">Send Message</button>
+<div class="success" id="contactSuccess">Message submitted successfully.</div>
+</form>
+</div>
+    </div>
+  </section>
+
+  <section class="page" id="login">
+    <div class="form-layout">
+      <div class="form-info reveal">
+<h2>Student Portal</h2>
+<p>Login access for students, parents, and teachers.</p>
+<ul class="info-list">
+<li> Safe and organized portal</li>
+<li> Easy access to updates</li>
+<li> Accessibility tools included</li>
+</ul>
+</div>
+      <div class="form-card reveal">
+<h2>Login</h2>
+<p>Enter your school account details.</p>
+<form onsubmit="done(event,'loginSuccess')">
+<div class="group">
+<label>Email</label>
+<input type="email" placeholder="student@example.com" required>
+</div>
+<div class="group">
+<label>Password</label>
+<input type="password" placeholder="Password" required>
+</div>
+<button class="submit">Login</button>
+<div class="success" id="loginSuccess">Login form submitted successfully.</div>
+</form>
+</div>
+    </div>
+  </section>
+
+  <section class="page" id="register">
+    <div class="form-layout">
+      <div class="form-info reveal">
+<h2>Register at Al Khansaa School</h2>
+<p>Fill in the basic information and the school administration will review the request.</p>
+<ul class="info-list">
+<li> Student details</li>
+<li> Parent contact</li>
+<li> Grade information</li>
+</ul>
+</div>
+      <div class="form-card reveal">
+<h2>Student Registration</h2>
+<p>Please complete the form below.</p>
+<form onsubmit="done(event,'registerSuccess')">
+<div class="form-grid">
+<div class="group">
+<label>First Name</label>
+<input required>
+</div>
+<div class="group">
+<label>Last Name</label>
+<input required>
+</div>
+<div class="group">
+<label>Date of Birth</label>
+<input type="date" required>
+</div>
+<div class="group">
+<label>Grade</label>
+<select required>
+<option value="">Select grade</option>
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+<option>Grade 6</option>
+<option>Grade 7</option>
+<option>Grade 8</option>
+<option>Grade 9</option>
+<option>Grade 10</option>
+<option>Grade 11</option>
+<option>Grade 12</option>
+</select>
+</div>
+<div class="group">
+<label>Parent Name</label>
+<input required>
+</div>
+<div class="group">
+<label>Phone Number</label>
+<input required>
+</div>
+<div class="group full">
+<label>Email</label>
+<input type="email" required>
+</div>
+<div class="group full">
+<label>Notes</label>
+<textarea>
+</textarea>
+</div>
+</div>
+<button class="submit">Submit Registration</button>
+<div class="success" id="registerSuccess">Registration submitted successfully.</div>
+</form>
+</div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="professional-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>Al Khansaa School</h3>
+      <p>A modern school website designed to present learning, values, student services, and registration in a professional way.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a onclick="showPageById('home')">Home</a>
+      <a onclick="showPageById('about')">About</a>
+      <a onclick="showPageById('programs')">Programs</a>
+      <a onclick="showPageById('register')">Register</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p> Amman, Jordan</p>
+      <p> info@alkhansaa.edu</p>
+      <p> +962 ...</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Al Khansaa School - All rights reserved</div>
+</footer>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+<script>
+function showPage(id, link){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    if(link) link.classList.add('active');
+    window.scrollTo({
+        top:0,behavior:'smooth'
+    }
+    );
+}
+function showPageById(id){
+    const link=[...document.querySelectorAll('.nav-links a')].find(a=>a.textContent.toLowerCase().includes(id));
+    showPage(id, link);
+}
+let slideIndex=0;
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.dots span');
+function showSlide(i){
+    slideIndex=(i+slides.length)%slides.length;
+    slides.forEach(s=>s.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('active'));
+    slides[slideIndex].classList.add('active');
+    dots[slideIndex].classList.add('active');
+}
+function changeSlide(step){
+    showSlide(slideIndex+step)
+}
+function goSlide(i){
+    showSlide(i)
+}
+setInterval(()=>changeSlide(1),4500);
+let fs=100;
+function fontUp(){
+    fs=Math.min(fs+10,140);
+    document.documentElement.style.setProperty('--fs',fs+'%')
+}
+function fontDown(){
+    fs=Math.max(fs-10,80);
+    document.documentElement.style.setProperty('--fs',fs+'%')
+}
+function brightness(){
+    document.body.classList.toggle('bright');
+    document.body.classList.remove('contrast')
+}
+function contrast(){
+    document.body.classList.toggle('contrast');
+    document.body.classList.remove('bright')
+}
+function done(e,id){
+    e.preventDefault();
+    document.getElementById(id).style.display='block'
+}
+// Reveal animation
+const revealItems = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    }
+    );
+}
+,{
+    threshold:.12
+}
+);
+revealItems.forEach(item=>revealObserver.observe(item));
+// Back to top button
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{
+    if(window.scrollY > 450){
+        backBtn.classList.add('show');
+    }
+    else{
+        backBtn.classList.remove('show');
+    }
+}
+);
+// Animated counters
+let countersDone = false;
+function animateCounters(){
+    if(countersDone) return;
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter=>{
+        const target = Number(counter.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 70));
+        const timer = setInterval(()=>{
+            current += step;
+            if(current >= target){
+                current = target;
+                clearInterval(timer);
+            }
+            counter.textContent = current + '+';
+        }
+        , 22);
+    }
+    );
+    countersDone = true;
+}
+const counterSection = document.querySelector('.feature-stats-section');
+if(counterSection){
+    const counterObserver = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting) animateCounters();
+        }
+        );
+    }
+    ,{
+        threshold:.35
+    }
+    );
+    counterObserver.observe(counterSection);
+}
+</script>
+</body>
+</html>
